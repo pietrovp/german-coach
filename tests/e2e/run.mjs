@@ -37,7 +37,12 @@ const fakeMic = () => {
       const src = ctx.createBufferSource()
       src.buffer = await ctx.decodeAudioData(await (await fetch(window.__say)).arrayBuffer())
       src.connect(out)
-      src.start(ctx.currentTime + 0.4)
+      // Como una persona: habla cuando la app dice que escucha.
+      const wait = setInterval(() => {
+        if (!document.querySelector('.micbtn.grabando')) return
+        clearInterval(wait)
+        src.start(ctx.currentTime + 0.3)
+      }, 30)
     }
     return out.stream
   }
@@ -222,7 +227,7 @@ const tests = {
     await say(p, 'Guten Morgen!')
     await button(p, 'Toca y repite').click()
     // Terminar tocando no pierde lo dicho.
-    await p.waitForTimeout(1900)
+    await p.waitForTimeout(2100)
     await button(p, /Te escucho/).click()
     await p.locator('.word.clara').first().waitFor()
     return p
@@ -232,7 +237,7 @@ const tests = {
 const only = process.argv[2]
 const names = Object.keys(tests).filter((n) => !only || n.includes(only))
 let failed = 0
-const queue = [...names]
+const queue = Array.from({ length: Number(process.env.REPEAT ?? 1) }, () => names).flat()
 const run = async () => {
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] })
   for (let n = queue.shift(); n; n = queue.shift()) {
@@ -244,6 +249,7 @@ const run = async () => {
     } catch (e) {
       failed++
       console.log(`MAL   ${n}\n${String(e.stack).split('\n').slice(0, 12).join('\n')}`)
+      console.log(await browser.contexts().at(-1)?.pages()[0]?.locator('main').innerText().catch(() => ''))
       const last = browser.contexts().at(-1)?.pages()[0]
       if (process.env.SHOTS) await last?.screenshot({ path: `${process.env.SHOTS}/${n.slice(0, 12).replace(/\W/g, '_')}.png`, fullPage: true }).catch(() => {})
     }

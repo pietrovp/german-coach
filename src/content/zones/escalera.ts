@@ -30,7 +30,7 @@ const presentarse = mission(
   talk('t-escalera-1', 'Junto a los buzones', 'El portal, al volver del trabajo', ['a', 'a2'], {
     a: n('brandl', 'Guten Abend! Wir kennen uns noch nicht, oder?', '¡Buenas tardes! Todavía no nos conocemos, ¿no?',
       r('Saluda y di que vives en el segundo', 'b', 'Guten Abend! Ich wohne im zweiten Stock.', '(Nein, )ich wohne im zweiten Stock.', 'Im zweiten Stock.'),
-      r('Di «no, un placer»', 'b2', '(Nein, )freut mich!', 'Nein, (noch )nicht. Freut mich!', 'Guten Abend, freut mich!')),
+      r('Di «no, un placer»', 'b2', '(Nein, )freut mich!', 'Nein, noch nicht. Freut mich!', 'Guten Abend, freut mich!')),
     a2: n('brandl', 'Ah, Sie sind das mit dem Hund!', '¡Ah, usted es quien tiene el perro!',
       r('Di que sí, y saluda', 'b2', 'Ja, guten Abend!', '(Ja, )das ist mein Hund.', 'Ja, das bin ich!', 'Ja, freut mich!')),
     b: n('brandl', 'Ah, im zweiten! Ich bin der Brandl, vom ersten Stock. Wohnen Sie schon lange hier?', '¡Ah, en el segundo! Soy Brandl, del primero. ¿Vive aquí desde hace mucho?',
@@ -86,7 +86,7 @@ const paquete = mission(
       r('Pregunta si puedes recogerlo ahora', 'b', '(Ja, )kann ich das Paket (jetzt )abholen?', '(Ja, )kann ich es (jetzt )abholen?')),
     b: n('brandl', 'Haben Sie den Zettel dabei?', '¿Trae el aviso?',
       r('Di que sí, aquí está', 'c', '(Ja, )hier ist der Zettel.', 'Ja, hier bitte.', 'Ja, hier ist er.', 'Ja, bitte schön.'),
-      r('Di que no lo tienes', 'c2', 'Nein, (leider )nicht.', 'Nein, tut mir leid.', 'Ich habe den Zettel nicht.', 'Ich habe keinen Zettel.')),
+      r('Di que no lo tienes', 'c2', 'Nein, leider nicht.', 'Nein, tut mir leid.', 'Ich habe den Zettel nicht.', 'Ich habe keinen Zettel.')),
     c: n('brandl', 'Sehr gut. Hier, bitte schön! Ganz schön schwer!', 'Muy bien. ¡Aquí tiene! ¡Pesa lo suyo!',
       r('Dale las gracias por su ayuda', 'd', 'Vielen Dank für Ihre Hilfe!', 'Vielen Dank!', 'Danke für Ihre Hilfe!', 'Danke schön!'),
       r('Di que es muy amable', 'd', 'Das ist sehr nett von Ihnen.', '(Danke, )sehr nett von Ihnen.', '(Danke, )das ist (sehr )nett.')),
@@ -177,8 +177,8 @@ const charla = mission(
   talk('t-escalera-4', 'Subiendo a pie', 'La escalera, con la compra', ['a', 'a2'], {
     a: n('brandl', 'Puh, der Aufzug ist schon wieder kaputt!', '¡Uf, el ascensor está roto otra vez!',
       r('Pregúntale si le ayudas', 'b', 'Soll ich Ihnen helfen?', 'Kann ich Ihnen helfen?', '(Oh nein! )Soll ich helfen?'),
-      r('Laméntate: «¡otra vez!»', 'b2', '(Oh nein, )schon wieder!', 'Oh nein!', 'Das ist (nicht )gut.')),
-    a2: n('brandl', 'Entschuldigung, der Müll hier, wissen Sie das?', 'Perdone, esta basura de aquí, ¿usted lo sabe?',
+      r('Laméntate: «¡otra vez!»', 'b2', '(Oh nein, )schon wieder!', 'Oh nein!', 'Das ist nicht gut.')),
+    a2: n('brandl', 'Entschuldigung, wo kommt denn der Müll hin? Wissen Sie das?', 'Perdone, ¿y esta basura dónde va? ¿Lo sabe usted?',
       r('Pregunta dónde va el vidrio', 'b3', 'Wo kommt das Glas hin?', '(Und )wo kommt das Glas hin?', 'Wohin kommt das Glas?'),
       r('Di que tú tampoco lo sabes', 'b2', 'Das weiß ich (auch )nicht.', 'Ich weiß (es )(auch )nicht.', 'Keine Ahnung!')),
     b: n('brandl', 'Das ist sehr nett von Ihnen! Wie war Ihr Wochenende?', '¡Es muy amable! ¿Qué tal su fin de semana?',
@@ -252,7 +252,7 @@ export const escalera: Zone = {
     g2: n('brandl', 'Kopfsalat, klopfen, Klopfsalat! Na?', 'Lechuga, llamar, ¡lechuga llamadora! ¿Eh?',
       r('Di que ahora lo entiendes', 'h', 'Ah, ich verstehe!', '(Ah, )jetzt verstehe ich!', 'Ach so!', 'Ja, ich verstehe.')),
     h: n('brandl', 'Sie sind in Ordnung! Einen schönen Abend noch!', '¡Usted es de los buenos! ¡Que tenga buena tarde!',
-      r('Despídete: igualmente, hasta mañana', 'z', '(Danke, )(Ihnen auch! )Bis morgen!', 'Danke, Ihnen auch!', 'Einen schönen Abend (noch), Herr Brandl!')),
+      r('Despídete: igualmente, hasta mañana', 'z', 'Danke, Ihnen auch! Bis morgen!', 'Ihnen auch! Bis morgen!', 'Danke, bis morgen!', 'Danke, Ihnen auch!', 'Einen schönen Abend (noch), Herr Brandl!')),
     z: n('brandl', 'Bis morgen! Klopfsalat... ha!', '¡Hasta mañana! Lechuga llamadora... ¡ja!'),
   }),
 }

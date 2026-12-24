@@ -221,7 +221,10 @@ const tests = {
     await p.reload()
     await say(p, 'Guten Morgen!')
     await button(p, 'Toca y repite').click()
-    await p.locator('.words').waitFor()
+    // Terminar tocando no pierde lo dicho.
+    await p.waitForTimeout(1900)
+    await button(p, /Te escucho/).click()
+    await p.locator('.word.clara').first().waitFor()
     return p
   },
 }

@@ -33,7 +33,7 @@ export function Speak({ de, onDone, hideModel = false }: { de: string; onDone: (
   return (
     <div className="speak">
       {!hideModel && <Listen who="tu" de={de} />}
-      <MicButton mic={mic} idle={take ? 'Otra vez' : 'Toca y repite'} />
+      <MicButton mic={mic} idle={take ? 'Otra vez' : hideModel ? 'Toca y dilo en alemán' : 'Toca y repite'} />
       {!ear && asr.status === 'cargando' && mic.phase !== 'grabando' && <ModelProgress />}
       {take && (
         <div className="result">

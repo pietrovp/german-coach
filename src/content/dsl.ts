@@ -7,7 +7,7 @@ import type { Bridge, Build, Conversation, Dog, Joke, Lang, Line, Mission, Phras
  */
 export function expand(pattern: string): string[] {
   const m = /\(([^()]*)\)|\[([^[\]]*)\]/.exec(pattern)
-  if (!m) return [pattern.replace(/\s+/g, ' ').trim().replace(/^./, (c) => c.toUpperCase())]
+  if (!m) return [pattern.replace(/\s+/g, ' ').replace(/ (?=[.,!?])/g, '').trim().replace(/^./, (c) => c.toUpperCase())]
   const options = m[1] !== undefined ? [...m[1].split('|'), ''] : m[2].split('|')
   return options.flatMap((o) => expand(pattern.slice(0, m.index) + o + pattern.slice(m.index + m[0].length)))
 }

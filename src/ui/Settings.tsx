@@ -57,7 +57,7 @@ export function Settings({ onExit, go }: { onExit: () => void; go: (to: string) 
       {p.diary.length > 0 && (
         <section>
           <h2>Retos hechos</h2>
-          <ul className="log">{p.diary.toReversed().map((d, i) => <li key={i}><strong>{date(d.day)}</strong> <Rich>{d.text}</Rich> {d.how === 'bien' ? 'Me entendieron.' : 'Costó.'}{d.answer && <> Me contestaron: «{d.answer}»</>}</li>)}</ul>
+          <ul className="log">{p.diary.toReversed().map((d, i) => <li key={i}><strong>{date(d.day)}</strong> <Rich>{d.text}</Rich>. {d.how === 'bien' ? 'Me entendieron.' : 'Costó.'}{d.answer && <> Me contestaron: «{d.answer}»</>}</li>)}</ul>
         </section>
       )}
       <section>

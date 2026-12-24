@@ -1,0 +1,42 @@
+{
+  "ue": {
+    "on": true,
+    "threshold": -50
+  },
+  "oe": {
+    "on": true,
+    "threshold": -50
+  },
+  "ich": {
+    "on": true,
+    "threshold": -50
+  },
+  "ach": {
+    "on": true,
+    "threshold": -50
+  },
+  "h": {
+    "on": true,
+    "threshold": -50
+  },
+  "z": {
+    "on": true,
+    "threshold": -50
+  },
+  "w": {
+    "on": true,
+    "threshold": -50
+  },
+  "sch": {
+    "on": false,
+    "threshold": -50
+  },
+  "er": {
+    "on": false,
+    "threshold": -50
+  },
+  "eu": {
+    "on": false,
+    "threshold": -50
+  }
+}

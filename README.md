@@ -35,6 +35,10 @@ npm test
 
 Las voces (`de_DE-*.onnx` y su `.json`) se descargan de [piper-voices](https://huggingface.co/rhasspy/piper-voices). `npm test` avisa si falta un audio, si una conversación se queda sin salida o si dos respuestas se confunden.
 
+## Publicarla en GitHub Pages
+
+`.github/workflows/pages.yml` prueba, construye y publica cada cambio que llega a `main`. Solo hay que activarlo una vez: Settings, Pages, Source: «GitHub Actions». Con el plan gratuito, el repositorio tiene que ser público.
+
 ## Límites
 
 - Entiende las respuestas previstas, no cualquier frase.

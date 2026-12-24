@@ -15,7 +15,8 @@ if (!existsSync(MODEL)) {
   execFileSync('curl', ['-sSfL', '-o', MODEL, MODEL_URL])
 }
 const PORT = 4300 + (process.pid % 500)
-const HOME = `http://localhost:${PORT}/`
+const BASE = process.env.BASE ?? '/'
+const HOME = `http://localhost:${PORT}${BASE}`
 const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: ['pipe', 'ignore', 'inherit'], detached: true })
 server.on('exit', () => {
   console.error('El servidor de prueba no arranca')
@@ -70,7 +71,7 @@ const saved = (page) => page.evaluate(() => JSON.parse(localStorage.barrio).prog
 const audio = (who, de) => {
   let h = 0x811c9dc5
   for (const c of de) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0
-  return `/audio/${who}-${h.toString(36)}.mp3`
+  return `${BASE}audio/${who}-${h.toString(36)}.mp3`
 }
 const say = (page, de) => page.evaluate((u) => { window.__say = u }, de && audio('tu', de))
 

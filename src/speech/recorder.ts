@@ -93,8 +93,6 @@ export async function record(onLevel: (level: number) => void = () => {}): Promi
     done,
     cancel: end,
     async stop() {
-      // Un respiro para no cortar la última consonante.
-      if (!ended) await new Promise((r) => setTimeout(r, 150))
       end()
       const all = new Float32Array(chunks.reduce((n, x) => n + x.length, 0))
       let o = 0

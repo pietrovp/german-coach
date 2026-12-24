@@ -24,6 +24,7 @@ export function Talk({ talk, onExit }: { talk: Conversation; onExit: () => void 
   const [turns, setTurns] = useState<Turn[]>([{ id: start }])
   const [help, setHelp] = useState<Record<string, number>>({})
   const [show, setShow] = useState(false)
+  const [repeating, setRepeating] = useState(false)
   const [misses, setMisses] = useState(0)
   const [quiet, setTap] = useState(false)
   const tap = quiet || p.earMode
@@ -62,7 +63,10 @@ export function Talk({ talk, onExit }: { talk: Conversation; onExit: () => void 
       if ((help[heard.reply.intent] ?? 0) >= 2 || !verdict.ok) update((x) => answer({ ...x, turns: { ...x.turns, [heard.reply.accept[0]]: heard.reply.intent } }, `turno:${heard.reply.accept[0]}`, false, Date.now()))
       return go(heard.reply, heard.de, false)
     }
-    if (heard.kind === 'rescate') return void playLine(who, node.de, true)
+    if (heard.kind === 'rescate') {
+      setRepeating(true)
+      return void playLine(who, node.de, true).then(() => setRepeating(false))
+    }
     setMisses((m) => m + 1)
     void playLine(who, MISHEARD.de)
   }, true)
@@ -90,6 +94,7 @@ export function Talk({ talk, onExit }: { talk: Conversation; onExit: () => void 
       <div className="bubble" aria-live="polite">
         {show ? <><De className="said">{node.de}</De><p>{node.es}</p></> : <button className="link" onClick={() => setShow(true)}>Leer lo que ha dicho</button>}
       </div>
+      {repeating && <p className="good" role="status">Te lo repite más despacio.</p>}
       {misses > 0 && (
         <div className="note" role="status">
           <p><De>{MISHEARD.de}</De> {misses === 1 ? 'No he entendido esa frase. Prueba otra vez o pide ayuda.' : 'Aquí tienes una forma de decirlo. Solo entiendo las respuestas previstas.'}</p>

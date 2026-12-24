@@ -33,3 +33,14 @@ Medida el 24-12-2026 con el modelo `zipa-small-crctc-500k` (int8) ejecutado con 
 - Ningún hablante real de español o italiano ha validado todavía las correcciones.
 
 Los programas están en `tools/calibration/`.
+
+## Confusiones en la conversación
+
+Medidas con los audios del curso (voz `tu`) y con voces sintéticas de acento español e italiano.
+
+| Qué | Resultado |
+|---|---|
+| Respuesta modelo dicha en su turno (15 conversaciones, 422 casos) | 0 mal entendidas |
+| Frase ajena aceptada como respuesta del turno (15 307 cruces) | 0,37 % |
+| Frase de rescate con acento, umbral 0,34 (90 grabaciones) | 97 % entendidas |
+| Frase ajena tomada por rescate, umbral 0,34 (400 grabaciones) | 0,5 % (con 0,44 era 2,8 %) |

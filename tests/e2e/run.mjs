@@ -154,7 +154,7 @@ const tests = {
     assert.equal((await saved(p)).saved[0].text, '¿Dónde está el café?')
     const shown = await p.locator('.intents').innerText()
     await talk('Können Sie das bitte wiederholen?')
-    await button(p, 'Toca y dilo en alemán').waitFor()
+    await p.getByText('Te lo repite más despacio').waitFor()
     assert.equal(await p.locator('.intents').innerText(), shown)
     return p
   },

@@ -20,6 +20,9 @@ export function judge(out: AsrOutput, de: string): Verdict {
   }
 }
 
+/** Se exige más parecido que a una respuesta: valen siempre y no deben tapar otra frase. */
+const SURE_RESCUE = 0.34
+
 export type Heard = { kind: 'respuesta'; reply: Reply; de: string } | { kind: 'rescate' } | { kind: 'nada' }
 
 export function understand(out: AsrOutput, replies: Reply[]): Heard {
@@ -30,6 +33,7 @@ export function understand(out: AsrOutput, replies: Reply[]): Heard {
   const hit = matchTurn(out.heard, options.map((o) => phonesOf(o.de)))
   if (!hit) return { kind: 'nada' }
   const { reply, de } = options[hit.index]
+  if (!reply && hit.cost > SURE_RESCUE) return { kind: 'nada' }
   return reply ? { kind: 'respuesta', reply, de } : { kind: 'rescate' }
 }
 
